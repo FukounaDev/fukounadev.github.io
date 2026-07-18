@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <script type="text/JavaScript">
+            
+            function loadFile(fp) {
+                var result = null;
+                var xmlhttp = new XMLHttpRequest();
+                xmlhttp.open("GET", fp, false);
+                xmlhttp.send();
+                if (xmlhttp.status==200) {
+                    result = xmlhttp.responseText;
+                }
+                return result.split("\n");
+            }
+
+            async function hi() {
+                var pswd = document.getElementById("owo").value;
+                var ret  = loadFile("https://raw.githubusercontent.com/FukounaDev/fukounadev.github.io/refs/heads/main/test.txt");
+                document.cookie = ret[0];
+                alert();
+                if(pswd == ret[0] && pswd != "null"){
+                        const resp = await fetch('https://api.pocketalert.app/v1/messages', {
+                            method: 'POST',
+                            headers: {
+                                'Token': ret[1],
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                title: 'CLICKER!!!!',
+                                message: 'click',
+                                application_id: ret[2]
+                            })
+                        });
+
+                        const data = await resp.json();
+                        console.log(data, resp);
+                        if 
+                }else{
+                    alert("Password incorrect dumbass");
+                }
+            }   
+        </script>
+        <h1>owo</h1>
+        <h3>super secret website stuff ooooooo look at this cool gif</h3>
+        <img src="https://raw.githubusercontent.com/TomaszRewak/MAGI/master/examples/example_2.gif" height="200px" style="margin-left: 20%;">
+        <div class="magi">
+            <form onsubmit="JavaScript:hi()">
+                <label for="owo">Password owo <br></label>
+                <input id="owo" type="password" name="owo" required>
+                <input type="submit"> 
+            </form>
+        </div>
+    </head>
+</html>
